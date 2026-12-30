@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Become a Customer | FwuSheng Flower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1e211e;
+      --muted: #5d625d;
+      --border: #e3e1da;
+      --accent: #2f4335;       /* 溫潤深植綠，可依 fwusheng.com 主色微調 */
+      --accent-hover: #233328;
+      --error: #b42318;
+      --success-bg: #f2f6f3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 簡潔頁首導覽 */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    /* 主內容：仿 Hilverda De Boer 雙欄配置 */
+    .page-wrapper {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 28px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* 左欄：文案與承諾 */
+    .intro-col {
+      padding-top: 12px;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .lead-text {
+      font-size: 15.5px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .highlights {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .highlights strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .highlights span {
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* 右欄：表單卡片 */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 44px 40px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+    }
+
+    .form-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .required::after {
+      content: ' *';
+      color: var(--error);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: #fcfcfb;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #a3a6a2;
+      font-weight: 300;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* 隱藏蜜罐欄位（防機器人） */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 26px;
+      padding: 14px 24px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      background-color: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--error);
+      text-align: center;
+      display: none;
+    }
+
+    .privacy-note {
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* 送出成功畫面 */
+    .success-state {
+      display: none;
+      background: var(--success-bg);
+      border: 1px solid #d4e0d7;
+      border-radius: 4px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    .success-state h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .success-state p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .success-state a {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    @media (max-width: 860px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 40px 20px 60px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      .form-card {
+        padding: 32px 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="https://www.fwusheng.com/" class="brand-link" target="_blank" rel="noopener">FwuSheng Flower</a>
+    <a href="https://www.fwusheng.com/" class="back-link" target="_blank" rel="noopener">&larr; Back to website</a>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- 左側品牌介紹 -->
+    <section class="intro-col">
+      <div class="eyebrow">Wholesale &amp; Export</div>
+      <h1>Become a customer</h1>
+      <p class="lead-text">
+        Want access to our extensive assortment? Simply create a customer account by filling out the registration form. Our collection is curated using global sales insights. As a valued customer of FwuSheng Flower you can always expect the highest quality and freshest flowers, plants, and cut greens.
+      </p>
+
+      <ul class="highlights">
+        <li>
+          <span class="dot"></span>
+          <div>
+            <strong>Curated Global Assortment</strong>
+            <span>Seasonal Oncidium, Eustoma, Anthurium, and specialty cut flowers directly from Taiwan.</span>
+          </div>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <div>
+            <strong>Consistent Export Quality</strong>
+            <span>Strict farm grading and cold-chain handling built for international floral wholesalers.</span>
+          </div>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <div>
+            <strong>Protected Trade Access</strong>
+            <span>All new applications are verified before sharing wholesale availability and seasonal pricing.</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 右側註冊表單 -->
+    <section class="form-card">
+      <div id="form-wrapper">
+        <div class="form-title">Registration form</div>
+        <div class="form-subtitle">Complete your business details below to request trade access.</div>
+
+        <form id="clientForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName" class="required">Full Name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Your full name" required />
+            </div>
+
+            <div class="field">
+              <label for="phone" class="required">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 305 000 0000" required />
+            </div>
+
+            <div class="field full-width">
+              <label for="email" class="required">Email</label>
+              <input type="email" id="email" name="email" placeholder="buyer@yourcompany.com" required />
+            </div>
+
+            <div class="field">
+              <label for="companyName" class="required">Company Name</label>
+              <input type="text" id="companyName" name="companyName" placeholder="Company or shop name" required />
+            </div>
+
+            <div class="field">
+              <label for="country" class="required">Country</label>
+              <input type="text" id="country" name="country" placeholder="e.g. United States, Japan" required />
+            </div>
+
+            <div class="field full-width">
+              <label for="address" class="required">Address</label>
+              <input type="text" id="address" name="address" placeholder="Street address, city, postal code" required />
+            </div>
+
+            <div class="field full-width">
+              <label for="socialAccount" class="required">Social Media Account</label>
+              <input type="text" id="socialAccount" name="socialAccount" placeholder="Instagram, Facebook, or website URL" required />
+              <span class="hint">Used solely for trade verification to protect our existing partners.</span>
+            </div>
+
+            <div class="field full-width">
+              <label for="socialDetails">Social Media Details</label>
+              <textarea id="socialDetails" name="socialDetails" placeholder="Tell us briefly about your business type or varieties you are looking for."></textarea>
+            </div>
+
+            <!-- 隱藏防機器人欄位 -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website_url">Website</label>
+              <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" />
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn">Create Customer Account</button>
+          <div class="error-msg" id="errorMsg">Submission failed. Please check your connection and try again.</div>
+        </form>
+
+        <p class="privacy-note">
+          Your information is kept strictly confidential and reviewed by our export team.
+        </p>
+      </div>
+
+      <div class="success-state" id="successState">
+        <h2>Thank you for registering</h2>
+        <p>
+          We have received your application. Our export team will verify your business details and reach out shortly with account access and seasonal availability.
+        </p>
+        <a href="https://www.fwusheng.com/" target="_blank" rel="noopener">Return to FwuSheng Flower</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 FwuSheng Flower. All rights reserved.
+  </footer>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwO-xq_KKqJ9EDGg3RHQVhc3ZDG4TebUkJ4ERAKW4uhrqF2obINxuiknrf0s4uIzhnJ_w/exec';
+
+    const form = document.getElementById('clientForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const formWrapper = document.getElementById('form-wrapper');
+    const successState = document.getElementById('successState');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const payload = {
+        fullName: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        companyName: document.getElementById('companyName').value,
+        country: document.getElementById('country').value,
+        address: document.getElementById('address').value,
+        socialAccount: document.getElementById('socialAccount').value,
+        socialDetails: document.getElementById('socialDetails').value,
+        website_url: document.getElementById('website_url').value
+      };
+
+      try {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        formWrapper.style.display = 'none';
+        successState.style.display = 'block';
+      } catch (err) {
+        errorMsg.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create Customer Account';
+      }
+    });
+  </script>
+</body>
+</html>
